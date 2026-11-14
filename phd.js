@@ -1,6 +1,6 @@
 /* Direct PhD programs that accept a bachelor's degree and are funded (USA, Canada, Europe, UK).
    Researched 1 November 2026. checked:true = confirmed on the official page; otherwise check before applying. */
-const PHD_CHECKED = "1 November 2026";
+const PHD_CHECKED = "14 November 2026";
 const PHD = [
 {
 "id": "phd-georgia-tech-phd-computer-science-phd-ma",
@@ -335,16 +335,16 @@ const PHD = [
 "prog": "PhD Computer Science",
 "money": "Tuition waiver + monthly stipend (as RA or TA), usually USD 25,000 to 40,000/year",
 "eng": "test",
-"engText": "Test",
-"deadline": "About 15 Dec 2026",
-"d": "2026-12-15",
-"checked": false,
-"note": "US PhDs admit straight from a bachelor's",
-"link": "https://www.google.com/search?q=University%20of%20Maryland%20PhD%20Computer%20Science%20PhD%20admission",
+"engText": "Official IELTS or TOEFL must arrive by 4 Dec 2026 (risky if your test is in December)",
+"deadline": "4 Dec 2026 (all materials)",
+"d": "2026-12-04",
+"checked": true,
+"note": "Deadline 4 Dec; IELTS must already be in. Recommenders get 2 extra weeks",
+"link": "https://www.cs.umd.edu/grad/apply",
 "det": {
 "start": "Mid to late August 2027 (fall semester)",
 "length": "5 to 6 years",
-"fee": "About USD 75 to 100 (some schools waive it on request)",
+"fee": "Application USD 90, no department waiver. Only if accepted: SEVIS USD 350 + visa fee USD 185",
 "gpa": "No fixed minimum at most; strong programs expect about 3.5/4 or higher",
 "gre": "Usually not required for CS PhDs now (check the program)",
 "eng": "TOEFL about 90 to 100 or IELTS 7 at most programs",
@@ -1030,6 +1030,95 @@ const PHD = [
 "Travel up to 30 days before the start date"
 ],
 "verified": false
+}
+},
+{
+"id": "phd-iowa-state-phd-computer-science",
+"region": "USA",
+"flag": "🇺🇸",
+"uni": "Iowa State University",
+"prog": "PhD Computer Science",
+"money": "2 years as teaching assistant: monthly stipend, 100% tuition scholarship, free health insurance. Usually research assistant funding in years 3 to 5",
+"eng": "test",
+"engText": "IELTS or TOEFL. Score can arrive by 10 Jan 2027",
+"deadline": "Submit by 15 Dec 2026 (documents and letters by 10 Jan 2027)",
+"d": "2026-12-15",
+"checked": true,
+"note": "Free to apply. IELTS can come after you submit (by 10 Jan)",
+"link": "https://www.cs.iastate.edu/graduate-studies/phd-application-requirements",
+"det": {
+"start": "August 2027 (fall only)",
+"length": "5 years",
+"fee": "Application: FREE. IELTS: you already pay for the test; sending scores to universities is usually free for the first few (check your test centre). Only if accepted: SEVIS USD 350 + visa fee USD 185",
+"gpa": "No fixed minimum stated (you have 3.76)",
+"gre": "Optional, no extra weight",
+"eng": "Minimum scores are on the Graduate College site",
+"docs": [
+"CV",
+"Unofficial transcripts with grading scale (English)",
+"Degree statement",
+"3 recommendation letters from university email addresses (not Gmail)",
+"Statement of purpose",
+"Research statement, 2 pages maximum",
+"IELTS or TOEFL score",
+"Later: passport copy"
+],
+"steps": [
+"Applications open now; submit by 15 Dec 2026",
+"Recommenders get an automatic email after you submit; letters by 10 Jan 2027",
+"Upload IELTS when the result comes (by 10 Jan)",
+"Rolling decisions from late February 2027; waitlist decisions mid April"
+],
+"visa": [
+"The university sends you a Form I-20",
+"Pay the SEVIS I-901 fee (USD 350) and fill the DS-160 form",
+"Pay the visa fee (USD 185) and book an F-1 interview at the US Embassy in Cairo (book early)",
+"Travel up to 30 days before the start date"
+],
+"verified": true
+}
+},
+{
+"id": "phd-vanderbilt-phd-computer-science",
+"region": "USA",
+"flag": "🇺🇸",
+"uni": "Vanderbilt University",
+"prog": "PhD Computer Science",
+"money": "Full tuition waiver, competitive stipend and health insurance as teaching or research assistant. Extra fellowships USD 5,000 to 10,000/year if complete by 15 Dec",
+"eng": "test",
+"engText": "IELTS 7.0 (Egypt not exempt). You can submit first and add the score",
+"deadline": "Priority 1 Dec 2026 (fee waiver), final 15 Dec 2026",
+"d": "2026-12-01",
+"checked": true,
+"note": "Bachelor's only is explicitly OK. No GRE. Submit by 1 Dec for the free application",
+"link": "https://computing.vanderbilt.edu/csphd/",
+"det": {
+"start": "August 2027",
+"length": "5 to 6 years",
+"fee": "Application: USD 95, waived automatically if you submit and complete by 1 Dec 2026 (mainly for US graduates, sometimes others). IELTS score sending: usually free for the first few. Only if accepted: SEVIS USD 350 + visa fee USD 185",
+"gpa": "No fixed minimum stated (you have 3.76)",
+"gre": "Not required (waived indefinitely)",
+"eng": "TOEFL 89 or Duolingo 130 also accepted. Waiver requests reviewed after submission",
+"docs": [
+"CV",
+"Statement of purpose",
+"Recommendation letters (decision waits until all arrive)",
+"Unofficial transcripts (official only after an offer)",
+"IELTS score"
+],
+"steps": [
+"Submit by 1 Dec (free) or 15 Dec (USD 95)",
+"Add IELTS as soon as the result comes, decision waits for a complete file",
+"Interviews and offers January to March",
+"Reply by 15 April 2027"
+],
+"visa": [
+"The university sends you a Form I-20",
+"Pay the SEVIS I-901 fee (USD 350) and fill the DS-160 form",
+"Pay the visa fee (USD 185) and book an F-1 interview at the US Embassy in Cairo (book early)",
+"Travel up to 30 days before the start date"
+],
+"verified": true
 }
 },
 {
