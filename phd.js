@@ -520,46 +520,230 @@ const PHD = [
 "region": "USA",
 "flag": "🇺🇸",
 "uni": "Rutgers",
-"prog": "PhD Computer Science",
-"money": "Tuition waiver + monthly stipend (as RA or TA), usually USD 25,000 to 40,000/year",
+"prog": "PhD Computer Science (New Brunswick, New Jersey)",
+"money": "Teaching assistantship, research assistantship or fellowship: living stipend + tuition remission + health insurance. Usually guaranteed for 2 years and normally extended 3 more",
 "eng": "test",
-"engText": "Test",
-"deadline": "About 1 Jan 2027",
+"engText": "IELTS 7.0 (Duolingo not accepted). Official scores can come later, by enrolment",
+"deadline": "1 January 2027 (fall only)",
 "d": "2027-01-01",
-"checked": false,
-"note": "US PhDs admit straight from a bachelor's",
-"link": "https://www.google.com/search?q=Rutgers%20PhD%20Computer%20Science%20PhD%20admission",
+"checked": true,
+"note": "Your mid-December IELTS fits. They expect a high GPA (B+ or better in CS and maths) and outstanding letters",
+"link": "https://www.cs.rutgers.edu/academics/graduate/ph-d-program/admission-requirements",
 "det": {
-"start": "Mid to late August 2027 (fall semester)",
-"length": "5 to 6 years",
-"fee": "About USD 75 to 100 (some schools waive it on request)",
-"gpa": "No fixed minimum at most; strong programs expect about 3.5/4 or higher",
-"gre": "Usually not required for CS PhDs now (check the program)",
-"eng": "TOEFL about 90 to 100 or IELTS 7 at most programs",
+"start": "September 2027",
+"length": "About 5 years",
+"apply": "https://grad.rutgers.edu/admissions/apply",
+"fee": "USD 70 application fee",
+"costs": [
+[
+"Application fee",
+"USD 70"
+],
+[
+"IELTS",
+"The test fee you already pay; sending scores usually free for the first few"
+],
+[
+"GRE (optional since 2024)",
+"Only if you choose to take it, about USD 220"
+],
+[
+"Only if accepted",
+"SEVIS USD 350 + F-1 visa fee USD 185"
+],
+[
+"Total to apply",
+"About USD 70"
+]
+],
+"gpa": "Bachelor's in CS or equivalent (calculus, linear algebra, data structures, algorithms). PhD committee expects well above the minimum and B+ or better in CS and maths (you have 3.76)",
+"gre": "Optional since January 2024 (the graduate school page still lists it; the CS department rule applies, confirm if unsure)",
+"eng": "IELTS band 7 or TOEFL iBT (Writing 22, Speaking 23, Reading 21, Listening 17). Exempt only after 2+ years at an English-speaking institution",
 "docs": [
-"Online application form and fee",
-"Statement of purpose (1 to 2 pages: research interests, experience, 2 or 3 professors you want to work with)",
-"3 recommendation letters (professors who know your work)",
-"Transcript and degree certificate (unofficial copies first, official after an offer)",
-"CV",
-"English test score (TOEFL / IELTS / Duolingo) unless the program accepts your MOI letter",
-"Passport copy",
-"Optional: personal history / diversity statement, writing sample, GRE"
+"Online application",
+"Personal statement",
+"3 recommendation letters",
+"Transcripts of all university work (Pharos, in English)",
+"IELTS score",
+"Optional: GRE score, CV"
+],
+"prep": [
+"This week: ask 3 Pharos professors for recommendation letters. Give them your CV, transcript and a short note on your projects. They must use their university email (not Gmail)",
+"Write the personal statement (1 to 2 pages): your research interest (AI, deep learning, generative models), your diffusion model project, your graduation project Mentoro, your TA year, and 2 or 3 professors at this university whose work you like",
+"Update your CV in academic style: education and GPA 3.76, TA experience, projects with GitHub links, certificates, competitions (ECPC)",
+"Get your transcript and degree certificate in English with the grading scale explained (you already have PDFs from Pharos)",
+"IELTS: take the test, then upload the result to the portal and send the official score to this university",
+"Create the account on the application portal, fill your details, upload everything, enter your recommenders' emails, pay the fee and submit (you submit yourself after checking)",
+"After submitting, check your email and the portal every few days for missing items or interview invitations"
 ],
 "steps": [
-"Apply in December (some up to mid January)",
-"Shortlisted students get online interviews with professors, usually January to February",
-"Offers arrive February to March, with the stipend amount written in the offer letter",
-"You must accept or decline by 15 April 2027 (the standard US reply date)",
-"Then you send official documents and proof of funding (the offer covers it)"
+"Submit on grad.rutgers.edu by 1 Jan 2027",
+"Upload your IELTS when it comes; official score must arrive by enrolment",
+"Offers usually February to March",
+"Reply by 15 April 2027"
 ],
 "visa": [
-"The university sends you a Form I-20",
-"Pay the SEVIS I-901 fee and fill the DS-160 form",
-"Book an F-1 student visa interview at the US Embassy in Cairo (book early, waiting times can be long)",
-"Travel up to 30 days before the start date"
+"The university sends you a Form I-20 after you accept",
+"Pay the SEVIS I-901 fee (USD 350) and fill the DS-160 form",
+"Pay the visa fee (USD 185) and book an F-1 interview at the US Embassy in Cairo (book early, waits can be long)",
+"Travel up to 30 days before the August start"
 ],
-"verified": false
+"verified": true
+}
+},
+{
+"id": "phd-rpi-phd-computer-science",
+"region": "USA",
+"flag": "🇺🇸",
+"uni": "RPI (Rensselaer Polytechnic Institute)",
+"prog": "PhD Computer Science (Troy, New York)",
+"money": "Teaching or research assistantship: full tuition + stipend, guaranteed for the whole PhD if you make good progress. Some fellowships too. Based on merit, no separate form",
+"eng": "test",
+"engText": "IELTS 6.5 minimum (Egypt is not exempt)",
+"deadline": "15 Dec 2026 (graduate office date for doctoral programs). CS page says all materials by 1 Jan 2027 for full funding consideration",
+"d": "2026-12-15",
+"checked": true,
+"note": "Only 2 recommendation letters. You can apply to only one program per term at RPI. Review starts only when everything (including IELTS) has arrived",
+"link": "https://gradadmissions.rpi.edu/deadlines-and-requirements",
+"det": {
+"start": "August 2027",
+"length": "About 5 years (72 credits after the bachelor's, with or without an MS)",
+"apply": "https://apply.rpi.edu/apply/",
+"fee": "USD 75 application fee (paid after you submit, not refundable)",
+"costs": [
+[
+"Application fee",
+"USD 75"
+],
+[
+"IELTS",
+"The test fee you already pay. Sending scores: usually free for the first few universities, check your test centre"
+],
+[
+"GRE (optional, strongly recommended for CS)",
+"Only if you choose to take it, about USD 220"
+],
+[
+"Only if accepted",
+"SEVIS USD 350 + F-1 visa fee USD 185"
+],
+[
+"Total to apply",
+"About USD 75"
+]
+],
+"gpa": "No fixed minimum; admission is very competitive and favours a strong CS background and research potential (you have 3.76)",
+"gre": "Optional, but RPI says it is strongly recommended for Computer Science",
+"eng": "IELTS Academic 6.5, TOEFL iBT 88, Duolingo 120 or PTE 59 (some departments ask higher). Waiver only for English-official countries, so Egypt needs a test",
+"docs": [
+"Online graduate application (one program only)",
+"Personal statement: academic and research interests and career goals",
+"CV / resume (education, work, research)",
+"2 recommendation letters",
+"Unofficial transcripts and degree certificate in English, with the grading scale",
+"IELTS score",
+"Optional: GRE score"
+],
+"prep": [
+"This week: ask 2 Pharos professors for recommendation letters. Give them your CV, transcript and a short note on your projects. They must use their university email (not Gmail)",
+"Write the personal statement (1 to 2 pages): your research interest (AI, deep learning, generative models), your diffusion model project, your graduation project Mentoro, your TA year, and 2 or 3 professors at this university whose work you like",
+"Update your CV in academic style: education and GPA 3.76, TA experience, projects with GitHub links, certificates, competitions (ECPC)",
+"Get your transcript and degree certificate in English with the grading scale explained (you already have PDFs from Pharos)",
+"IELTS: take the test, then upload the result to the portal and send the official score to this university",
+"Create the account on the application portal, fill your details, upload everything, enter your recommenders' emails, pay the fee and submit (you submit yourself after checking)",
+"After submitting, check your email and the portal every few days for missing items or interview invitations"
+],
+"steps": [
+"Submit on apply.rpi.edu by 15 Dec 2026 (safest) and make sure IELTS and letters arrive by 1 Jan 2027",
+"Pay the USD 75 fee after submitting",
+"Review starts once the file is complete; offers usually February to March",
+"Reply by 15 April 2027"
+],
+"visa": [
+"The university sends you a Form I-20 after you accept",
+"Pay the SEVIS I-901 fee (USD 350) and fill the DS-160 form",
+"Pay the visa fee (USD 185) and book an F-1 interview at the US Embassy in Cairo (book early, waits can be long)",
+"Travel up to 30 days before the August start"
+],
+"verified": true
+}
+},
+{
+"id": "phd-drexel-phd-computer-science",
+"region": "USA",
+"flag": "🇺🇸",
+"uni": "Drexel University",
+"prog": "PhD Computer Science (Philadelphia, Pennsylvania)",
+"money": "Every PhD student gets a research or teaching assistantship: stipend + tuition remission (full-time students)",
+"eng": "test",
+"engText": "TOEFL 90 or IELTS (Drexel gives no IELTS minimum; aim for 7.0)",
+"deadline": "Priority 15 Dec 2026, then rolling review until 15 Feb 2027",
+"d": "2026-12-15",
+"checked": true,
+"note": "Best fit for your IELTS timing: applications are still reviewed until 15 Feb 2027. Fall start only",
+"link": "https://drexel.edu/cci/admissions/graduate-professional-development/computer-science-admissions-information-and-requirements/",
+"det": {
+"start": "Fall (September) 2027",
+"length": "Up to 7 years allowed; 90 credits for bachelor's graduates",
+"apply": "https://drexel.edu/grad/apply/online-app/",
+"contact": "cciinfo@drexel.edu",
+"fee": "Not listed on the department page; check the amount in the online application before you submit",
+"costs": [
+[
+"Application fee",
+"Not listed; see it in the online application"
+],
+[
+"IELTS",
+"The test fee you already pay; sending scores usually free for the first few"
+],
+[
+"WES course-by-course evaluation (optional)",
+"Only if you choose it instead of official transcripts; price on wes.org"
+],
+[
+"GRE (optional, recommended)",
+"Only if you choose to take it, about USD 220"
+],
+[
+"Only if accepted",
+"SEVIS USD 350 + F-1 visa fee USD 185"
+]
+],
+"gpa": "No fixed minimum stated (you have 3.76). You must meet the prerequisites: programming, data structures, algorithms, discrete maths, calculus, linear algebra, computer architecture, and 2 advanced CS courses",
+"gre": "Optional but recommended (5 years validity)",
+"eng": "TOEFL iBT 90 (code 2194) or IELTS, max 2 years old. Waived only for degrees from the US or English-speaking countries",
+"docs": [
+"Online graduate application",
+"Statement of purpose, about 500 words",
+"Current resume / CV",
+"2 recommendation letters",
+"Official transcripts from Pharos (or a WES course-by-course evaluation)",
+"IELTS or TOEFL score",
+"Optional: GRE score"
+],
+"prep": [
+"This week: ask 2 Pharos professors for recommendation letters. Give them your CV, transcript and a short note on your projects. They must use their university email (not Gmail)",
+"Write the statement of purpose (about 500 words): your research interest (AI, deep learning, generative models), your diffusion model project, your graduation project Mentoro, your TA year, and 2 or 3 professors at this university whose work you like",
+"Update your CV in academic style: education and GPA 3.76, TA experience, projects with GitHub links, certificates, competitions (ECPC)",
+"Get your transcript and degree certificate in English with the grading scale explained (you already have PDFs from Pharos)",
+"IELTS: take the test, then upload the result to the portal and send the official score to this university",
+"Create the account on the application portal, fill your details, upload everything, enter your recommenders' emails, pay the fee and submit (you submit yourself after checking)",
+"After submitting, check your email and the portal every few days for missing items or interview invitations",
+"Check the prerequisite list on Drexel's site against your Pharos courses (you covered programming, data structures, algorithms, maths and architecture). If unsure, email cciinfo@drexel.edu"
+],
+"steps": [
+"Submit by 15 Dec 2026 for priority, or as soon as your IELTS is ready (rolling until 15 Feb 2027)",
+"Track your file on the Discover Drexel portal",
+"Offers on a rolling basis; reply by 15 April 2027"
+],
+"visa": [
+"The university sends you a Form I-20 after you accept",
+"Pay the SEVIS I-901 fee (USD 350) and fill the DS-160 form",
+"Pay the visa fee (USD 185) and book an F-1 interview at the US Embassy in Cairo (book early, waits can be long)",
+"Travel up to 30 days before the August start"
+],
+"verified": true
 }
 },
 {

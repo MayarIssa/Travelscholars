@@ -473,17 +473,20 @@
       <div class="chips" style="margin-bottom:12px"><span class="chip plain">${esc(x.region)}</span><span class="chip ${e[0]}">${e[1]}</span>${t.verified ? '<span class="chip good">✓ Details checked on the official page</span>' : '<span class="chip warn">Usual rules for this kind of program: confirm on the official page</span>'}</div>
       <div class="big-say good">🗓️ <div>If you are accepted, you go in: ${esc(t.start)}<br><span>Length: ${esc(t.length)}</span></div></div>
       <div class="big-say ${n != null && n >= 0 && n <= 45 ? "pay" : "warn"}">⏰ <div>Apply by: ${esc(x.deadline)}<br><span>${n != null && n >= 0 ? n + " days left" : "Check the exact date on the official page"}</span></div></div>
-      <div class="phd-actions" style="margin:10px 0 16px"><a class="fbtn" href="${esc(x.link)}" target="_blank" rel="noopener">${/google\.com\/search/.test(x.link) ? "Find official page ↗" : "Official page ↗"}</a>
+      <div class="phd-actions" style="margin:10px 0 16px"><a class="fbtn" href="${esc(x.link)}" target="_blank" rel="noopener">${/google\.com\/search/.test(x.link) ? "Find official page ↗" : "Official page ↗"}</a>${t.apply ? `<a class="fbtn on" href="${esc(t.apply)}" target="_blank" rel="noopener">Apply here ↗</a>` : ""}
         <select class="status-sel" data-status="${x.id}" data-rerender="1" aria-label="My status">${statusOpts(statusOf(x.id))}</select>
         ${x.d && n >= 0 ? `<button class="cal-btn" data-phdics="${x.id}">📅 Add deadline to calendar</button>` : ""}</div>
       <h2>Key facts</h2>
       <div class="card" style="overflow-x:auto"><table class="money kv">
         ${row("Money", x.money)}${row("Application fee", t.fee)}${row("Grades needed", t.gpa)}${row("English", x.engText + (t.eng && t.eng !== x.engText ? ". " + t.eng : ""))}${row("GRE", t.gre)}${row("Notes", x.note)}
       </table></div>
+      ${t.costs ? `<h2>Money you pay</h2><div class="card" style="overflow-x:auto"><table class="money kv">${t.costs.map((c) => `<tr><td class="rl"><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></div>` : ""}
       <h2>What you need to send <span class="muted small">(${done}/${t.docs.length} ready)</span></h2>
       <div class="card">${t.docs.map((d, i) => { const on = store.get(`phddoc_${x.id}_${i}`, false); return `<label class="check ${on ? "done" : ""}"><input type="checkbox" data-k="phddoc_${x.id}_${i}" ${on ? "checked" : ""}><span class="txt">${esc(d)}</span></label>`; }).join("")}</div>
+      ${t.prep ? `<h2>How to get everything ready</h2><div class="card">${list(t.prep, true)}</div>` : ""}
       <h2>What happens after you apply</h2>
       <div class="card">${list(t.steps, true)}</div>
+      ${t.contact ? `<p class="small">Questions: <a href="mailto:${esc(t.contact)}">${esc(t.contact)}</a></p>` : ""}
       <h2>If you are accepted: visa and moving</h2>
       <div class="card">${list(t.visa)}</div>
       <h2>My note</h2>
