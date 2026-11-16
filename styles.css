@@ -360,3 +360,22 @@ table.money select { max-width: 9.5rem; }
   .del { min-width: 44px; }
   .fav-btn { width: 44px; height: 44px; }
 }
+
+/* Apply now shortlist */
+.sl-banner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; margin: 14px 0; padding: 14px 18px; border-radius: var(--radius); background: var(--accent); color: #fff; text-decoration: none; box-shadow: var(--shadow); }
+.sl-banner b { font-size: 16px; }
+.sl-banner span { opacity: .9; font-size: 14px; }
+.sl-list { display: grid; gap: 14px; margin: 16px 0; }
+.sl-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.sl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; }
+.sl-uni { font-weight: 800; font-size: 17px; }
+.sl-prog { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.sl-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 14px 0 8px; }
+.sl-grid > div { background: var(--mute-soft); border-radius: 10px; padding: 10px 12px; }
+.sl-grid > div.sl-ok { background: var(--good-soft); }
+.sl-grid > div.sl-warn { background: var(--warn-soft); }
+.sl-grid dt { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.sl-grid dd { margin: 0; font-size: 14px; line-height: 1.45; }
+.sl-req summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+.sl-req ul { margin: 8px 0 4px; padding-left: 20px; font-size: 14px; }

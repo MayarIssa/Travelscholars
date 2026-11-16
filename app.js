@@ -312,6 +312,7 @@
       <h1>${esc(prof().name)}'s master's options for 2027</h1>
       ${SECTIONS.de || SECTIONS.it ? `<div class="hero-cty">${["de", "it"].filter((k) => SECTIONS[k]).map((k) => { const l = PROGRAMS.filter((p) => p.sec === k); const moi = l.filter((p) => p.eng.s !== "ielts").length; const nx = l.map((p) => nextDeadline(p)).filter((d) => d && d.d).sort((a, b) => a.d.localeCompare(b.d))[0];
         return `<a class="hero-tile ${k}" href="#all/${k}"><div class="ht-flag">${SECTIONS[k].icon}</div><div><b>${k === "de" ? "Germany" : "Italy"}: ${l.length} programs</b><span>${k === "de" ? "No tuition at public universities" : "Low fees and regional scholarships"} · ${moi} accept MOI</span>${nx ? `<span class="ht-dl">Next deadline: ${fmtDate(nx.d)} (${daysLeft(nx.d)} days)</span>` : ""}</div><span class="ht-go">See all →</span></a>`; }).join("")}</div>` : ""}
+      ${hasShort() ? `<a class="sl-banner" href="#apply"><b>🎯 Apply now: ${SHORTLIST.length} eligible, fully funded programs</b><span>Funding, fees, IELTS rules and deadlines in one place →</span></a>` : ""}
       ${reminderBanner()}
       <p class="lead">${esc(DS.lead)}</p>
       <div class="stats">
@@ -1160,6 +1161,38 @@ ${DS.moneyCards}
       <a class="who" href="#profile" style="--pc:${prof().color}" title="Profile"><span class="avatar sm">${esc(prof().name[0])}</span><span class="who-name">${esc(prof().name)}</span><span class="sync-dot ${syncStatus}" title="${esc(syncLabel())}"></span></a>`;
   }
 
+  /* ---------- Apply now: Mayar's eligible, fully funded shortlist ---------- */
+  const hasShort = () => profile === "mayar" && typeof SHORTLIST !== "undefined";
+  function pageShortlist(arg) {
+    if (!hasShort()) return `<h1>Apply now</h1><div class="empty">Nothing here for ${esc(prof().name)}.</div>`;
+    const cty = { usa: "USA", italy: "Italy", germany: "Germany" }[arg] || "";
+    const all = [...SHORTLIST].sort((a, b) => a.d.localeCompare(b.d));
+    const list = all.filter((x) => !cty || x.country === cty);
+    const left = (d) => { const n = daysLeft(d); return n < 0 ? "passed" : n === 0 ? "today" : n + " days left"; };
+    const urgency = (d) => { const n = daysLeft(d); return n < 0 ? "plain" : n <= 30 ? "pay" : n <= 90 ? "warn" : "good"; };
+    const noIelts = all.filter((x) => !x.ielts.need).length;
+    const btn = (k, label) => `<a class="fbtn${(arg || "") === k ? " on" : ""}" href="#apply${k ? "/" + k : ""}">${label}</a>`;
+    const card = (x) => `<article class="sl-card">
+      <div class="sl-head">
+        <div><div class="sl-uni">${x.flag} ${esc(x.uni)}</div><div class="sl-prog">${esc(x.prog)}</div></div>
+        <div class="sl-chips"><span class="chip">${esc(x.level)}</span>${x.status ? `<span class="chip good">${esc(x.status)}</span>` : ""}<span class="chip ${urgency(x.d)}">${left(x.d)}</span></div>
+      </div>
+      <dl class="sl-grid">
+        <div><dt>💰 Funding you get</dt><dd>${esc(x.funding)}</dd></div>
+        <div><dt>🧾 Application fee</dt><dd>${esc(x.fee)}</dd></div>
+        <div class="${x.ielts.need ? "sl-warn" : "sl-ok"}"><dt>🗣️ IELTS</dt><dd><b>${x.ielts.need ? "Needed" : "Not needed"}</b>. ${esc(x.ielts.text)}${x.ielts.by ? `<br><b>Last day to send the score: ${esc(x.ielts.by)}</b>${x.ielts.byD ? ` (${left(x.ielts.byD)})` : ""}` : ""}</dd></div>
+        <div><dt>📅 Deadline</dt><dd>${esc(x.deadline)}</dd></div>
+      </dl>
+      <details class="sl-req"><summary>Requirements (${x.reqs.length})</summary><ul>${x.reqs.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></details>
+      <div class="phd-actions"><a class="fbtn on" href="${esc(x.link)}" target="_blank" rel="noopener">Official page ↗</a>${x.apply ? `<a class="fbtn" href="${esc(x.apply)}" target="_blank" rel="noopener">Apply here ↗</a>` : ""}${x.more ? `<a class="fbtn" href="${esc(x.more)}">Full details</a>` : ""}</div>
+    </article>`;
+    return `<h1>Apply now: eligible and fully funded</h1>
+      <p class="lead">Only the programs you can apply to for 2027 that pay for your studies. Sorted by the next deadline. ${noIelts} of ${all.length} need no IELTS (your MOI letter is enough); the others let you send the IELTS score after applying.</p>
+      <div class="frow">${btn("", "All (" + all.length + ")")}${btn("usa", "🇺🇸 USA PhD")}${btn("italy", "🇮🇹 Italy master's")}${btn("germany", "🇩🇪 Germany master's")}</div>
+      <div class="sl-list">${list.map(card).join("")}</div>
+      <p class="muted small">Last checked ${esc(SHORTLIST_CHECKED)}. Dates marked "expected" or "about" follow last year's calendar; confirm on the official page before you pay. Only if you are accepted in the USA: SEVIS fee USD 350 + visa fee USD 185.</p>`;
+  }
+
   /* ---------- router ---------- */
   function render() {
     document.body.classList.toggle("no-profile", !profile);
@@ -1168,7 +1201,8 @@ ${DS.moneyCards}
     const h = (location.hash || "#home").slice(1);
     const [page, arg] = h.split("/");
     let html, tab = page;
-    if (page === "best") html = pageBest();
+    if (page === "apply") html = pageShortlist(arg);
+    else if (page === "best") html = pageBest();
     else if (page === "all") html = pageAll(arg);
     else if (page === "deadlines") html = pageDeadlines();
     else if (page === "checklist") html = pageChecklist();
@@ -1188,7 +1222,7 @@ ${DS.moneyCards}
     if (page === "daad" && arg) { const el = document.getElementById(arg); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 50); }
     if (page === "money" && arg === "daad") { const el = $("#daad"); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 50); }
     setTimeout(() => { const on = document.querySelector("#tabs a.on"); if (on && window.innerWidth < 700) on.scrollIntoView({ block: "nearest", inline: "center" }); }, 0);
-    document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.tab === tab); if (a.dataset.tab === "phd") a.hidden = !hasPhd(); });
+    document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.tab === tab); if (a.dataset.tab === "phd") a.hidden = !hasPhd(); if (a.dataset.tab === "apply") a.hidden = !hasShort(); });
     topActions();
   }
 
