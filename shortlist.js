@@ -1,10 +1,16 @@
 /* Mayar's shortlist: only the programs she is eligible for and that are fully funded, 2027 start.
    ielts.need: false = MOI letter is enough, "later" = IELTS needed but the score can come after you apply. */
-const SHORTLIST_CHECKED = "17 November 2026";
+const SHORTLIST_CHECKED = "4 December 2026";
+/* Applications already sent and their results. */
+const MY_RESULTS = [
+  { flag: "🇮🇹", uni: "University of Padova", prog: "M.Sc. Computer Science + Data Science", intake: "Sep 2027", sent: "Nov 2026", status: "Waiting: passed first check 12 Nov, now with the academic committee", tone: "warn" },
+  { flag: "🇩🇪", uni: "University of Hildesheim", prog: "International Master in Data Analytics (ID 356998)", intake: "Apr 2027", sent: "5 Nov 2026", status: "Waiting: pending, under review", tone: "warn" },
+  { flag: "🇩🇪", uni: "LMU Munich", prog: "M.Sc. Statistics and Data Science", intake: "Apr 2027", sent: "Oct 2026", status: "Not admitted (19 Nov 2026)", tone: "plain" },
+];
 const SHORTLIST = [
   /* ---------------- USA: direct PhD (straight from the bachelor's) ---------------- */
   {
-    id: "gt", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-georgia-tech-phd-computer-science-phd-ma",
+    id: "gt", fund: "Tuition + stipend (USD 25k to 40k/yr)", eng: "MOI", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-georgia-tech-phd-computer-science-phd-ma",
     uni: "Georgia Tech", prog: "PhD Computer Science or PhD Human-Centered Computing (best fit for UI/UX + AI)",
     funding: "Tuition waiver + monthly stipend as research or teaching assistant, usually USD 25,000 to 40,000 per year (given with the offer, not promised to every student)",
     fee: "About USD 75 to 100 (exact amount shown in the portal)",
@@ -14,7 +20,7 @@ const SHORTLIST = [
     link: "https://www.cc.gatech.edu/phd-computer-science", apply: "https://gradapp.gatech.edu/portal/program-info",
   },
   {
-    id: "asu", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-arizona-state-university-phd-computer-sc",
+    id: "asu", fund: "Tuition + stipend (TA/RA)", eng: "MOI form", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-arizona-state-university-phd-computer-sc",
     uni: "Arizona State University", prog: "PhD Computer Science",
     funding: "Teaching or research assistantship: tuition waiver + monthly stipend. Not guaranteed for every admitted student, so ask for funding in your statement",
     fee: "About USD 75 to 100 (exact amount shown in the portal)",
@@ -24,7 +30,7 @@ const SHORTLIST = [
     link: "https://admission.asu.edu/english-proficiency-exemption-form-medium-instruction-moi", apply: "https://admission.asu.edu/apply",
   },
   {
-    id: "iastate", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-iowa-state-phd-computer-science",
+    id: "iastate", fund: "Tuition + stipend + insurance", eng: "IELTS by 10 Jan", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-iowa-state-phd-computer-science",
     uni: "Iowa State University", prog: "PhD Computer Science",
     funding: "2 years as teaching assistant: monthly stipend + 100% tuition scholarship + free health insurance. Usually research assistant funding in years 3 to 5",
     fee: "FREE application",
@@ -34,17 +40,17 @@ const SHORTLIST = [
     link: "https://www.cs.iastate.edu/graduate-studies/phd-application-requirements",
   },
   {
-    id: "drexel", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-drexel-phd-computer-science", status: "Started",
+    id: "drexel", fund: "All PhDs funded: tuition + stipend", eng: "MOI waiver", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-drexel-phd-computer-science", status: "Started",
     uni: "Drexel University", prog: "PhD Computer Science (Philadelphia)",
     funding: "Every PhD student is funded: research or teaching assistantship with stipend + full tuition remission",
     fee: "Not listed (check the amount in the application before you submit)",
-    ielts: { need: "later", text: "IELTS needed (aim for 7.0). They review your file only when the score arrives", by: "As soon as you get it, final 15 Feb 2027", byD: "2027-02-15" },
+    ielts: { need: false, text: "No IELTS needed if you request the waiver: Drexel's form accepts a full bachelor's taught entirely in English. Upload the Pharos MOI letter with the waiver request" },
     deadline: "Priority 15 Dec 2026, then rolling until 15 Feb 2027", d: "2026-12-15",
-    reqs: ["Statement of purpose (about 500 words)", "CV", "2 recommendation letters", "Pharos transcripts", "IELTS", "GRE optional"],
+    reqs: ["Statement of purpose (about 500 words)", "CV", "2 recommendation letters", "Pharos transcripts", "English waiver request + MOI letter", "GRE optional"],
     link: "https://drexel.edu/cci/admissions/graduate-professional-development/computer-science-admissions-information-and-requirements/", apply: "https://drexel.edu/grad/apply/online-app/",
   },
   {
-    id: "vandy", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-vanderbilt-phd-computer-science",
+    id: "vandy", fund: "Tuition + stipend + insurance", eng: "IELTS 7.0, can follow", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-vanderbilt-phd-computer-science",
     uni: "Vanderbilt University", prog: "PhD Computer Science",
     funding: "Full tuition waiver + stipend + health insurance as teaching or research assistant. Extra fellowships of USD 5,000 to 10,000 per year if complete by 15 Dec",
     fee: "USD 95",
@@ -54,7 +60,7 @@ const SHORTLIST = [
     link: "https://computing.vanderbilt.edu/csphd/",
   },
   {
-    id: "rpi", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-rpi-phd-computer-science",
+    id: "rpi", fund: "Tuition + stipend", eng: "IELTS 6.5 by 1 Jan", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-rpi-phd-computer-science",
     uni: "Rensselaer Polytechnic Institute (RPI)", prog: "PhD Computer Science (Troy, New York)",
     funding: "Teaching or research assistantship: full tuition + stipend, kept for the whole PhD if you make good progress",
     fee: "USD 75",
@@ -64,7 +70,7 @@ const SHORTLIST = [
     link: "https://gradadmissions.rpi.edu/deadlines-and-requirements", apply: "https://apply.rpi.edu/apply/",
   },
   {
-    id: "rutgers", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-rutgers-phd-computer-science",
+    id: "rutgers", fund: "Tuition + stipend + insurance", eng: "IELTS 7.0, self-reported OK", country: "USA", flag: "🇺🇸", level: "PhD", more: "#phd/phd-rutgers-phd-computer-science",
     uni: "Rutgers University", prog: "PhD Computer Science (New Brunswick, New Jersey)",
     funding: "Stipend + tuition remission + health insurance (TA, RA or fellowship). Usually guaranteed 2 years, normally extended 3 more",
     fee: "USD 70",
@@ -76,7 +82,7 @@ const SHORTLIST = [
 
   /* ---------------- Italy: master's (September 2027) ---------------- */
   {
-    id: "polimi", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/polimi-cse", status: "Form done",
+    id: "polimi", fund: "No tuition + up to EUR 10k/yr", eng: "MOI", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/polimi-cse", status: "Fee: check payment",
     uni: "Politecnico di Milano", prog: "M.Sc. CSE, Artificial Intelligence (1st) / Computer Science and Engineering (2nd)",
     funding: "Merit scholarship: full tuition waiver + up to EUR 10,000 per year. Few places, so also apply for the Lombardy regional grant (DSU)",
     fee: "EUR 50 (pay by 1 Dec 2026)",
@@ -86,7 +92,7 @@ const SHORTLIST = [
     link: "https://www.polimi.it/en/prospective-students/scholarships",
   },
   {
-    id: "padova", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/unipd-ds", status: "Applied",
+    id: "padova", fund: "No tuition + EUR 8k/yr", eng: "IELTS by 4 Mar", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/unipd-ds", status: "Applied",
     uni: "University of Padova", prog: "M.Sc. Computer Science (1st) and Data Science",
     funding: "Excellence Scholarship: EUR 8,000 per year + no tuition fees",
     fee: "Already paid",
@@ -96,7 +102,7 @@ const SHORTLIST = [
     link: "https://www.unipd.it/en/padua-excellence",
   },
   {
-    id: "trento", country: "Italy", flag: "🇮🇹", level: "Master's",
+    id: "trento", fund: "No tuition + EUR 8.5k/yr (women in STEM)", eng: "MOI", country: "Italy", flag: "🇮🇹", level: "Master's",
     uni: "University of Trento", prog: "M.Sc. Artificial Intelligence Systems / Computer Science / Data Science",
     funding: "International scholarship for women in STEM: EUR 8,500 per year + full tuition waiver",
     fee: "EUR 30",
@@ -106,7 +112,7 @@ const SHORTLIST = [
     link: "https://www.unitn.it/en/study/fees-scholarships-accommodation/scholarships-and-awards/scholarships-international-students", apply: "https://corsi.unitn.it/en/artificial-intelligence-systems/enrollment/admission-non-europeans",
   },
   {
-    id: "iyt", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/iyt-italy",
+    id: "iyt", fund: "No tuition + EUR 10.8k", eng: "MOI", country: "Italy", flag: "🇮🇹", level: "Master's", more: "#p/iyt-italy",
     uni: "Invest Your Talent in Italy (Italian Foreign Ministry)", prog: "English-taught AI / data / computer engineering master's from their list",
     funding: "EUR 10,800 for 9 months (first year) + tuition waived",
     fee: "Free",
@@ -118,7 +124,7 @@ const SHORTLIST = [
 
   /* ---------------- Germany: master's (October 2027), tuition free ---------------- */
   {
-    id: "eliza", country: "Germany", flag: "🇩🇪", level: "Master's", more: "#p/tud-aiml",
+    id: "eliza", fund: "No tuition + about EUR 992/month", eng: "MOI", country: "Germany", flag: "🇩🇪", level: "Master's", more: "#p/tud-aiml",
     uni: "TU Darmstadt + ELIZA Zuse School scholarship", prog: "M.Sc. Artificial Intelligence and Machine Learning (winter 2027)",
     funding: "ELIZA master's scholarship at the DAAD rate (about EUR 992 per month), for underrepresented groups in AI. Public university, no tuition",
     fee: "Application free. After admission: semester fee EUR 402.68 every 6 months (includes the transport ticket). Courier for documents about EUR 50",
@@ -128,7 +134,7 @@ const SHORTLIST = [
     link: "https://eliza.school/opportunities/masters-in-ai-scholarships-for-students-from-underrepresented-groups/",
   },
   {
-    id: "relai", country: "Germany", flag: "🇩🇪", level: "Master's",
+    id: "relai", fund: "No tuition + about EUR 992/month", eng: "MOI", country: "Germany", flag: "🇩🇪", level: "Master's",
     uni: "relAI Zuse School (TU Munich / LMU Munich)", prog: "relAI MSc track alongside an AI, CS or Data Science master's at TUM or LMU",
     funding: "About EUR 992 per month scholarship. Public universities, no tuition",
     fee: "Free",

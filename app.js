@@ -1188,6 +1188,24 @@ ${DS.moneyCards}
     </article>`;
     return `<h1>Apply now: eligible and fully funded</h1>
       <p class="lead">Only the programs you can apply to for 2027 that pay for your studies. Sorted by the next deadline. ${noIelts} of ${all.length} need no IELTS (your MOI letter is enough); the others let you send the IELTS score after applying.</p>
+      <h2 class="sl-h2">All in one view</h2>
+      <div class="sl-tablewrap"><table class="sl-table">
+        <thead><tr><th>Program</th><th>Funding</th><th>Deadline</th><th>English</th><th>Fee</th><th>Status</th></tr></thead>
+        <tbody>${all.map((x) => `<tr>
+          <td><a href="${esc(x.apply || x.link)}" target="_blank" rel="noopener"><b>${x.flag} ${esc(x.uni)}</b></a><div class="muted small">${esc(x.level)}</div></td>
+          <td>${esc(x.fund || x.funding)}</td>
+          <td><b>${esc(new Date(x.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}</b><div><span class="chip ${urgency(x.d)}">${left(x.d)}</span></div></td>
+          <td>${esc(x.eng || (x.ielts.need ? "IELTS" : "MOI"))}</td>
+          <td>${esc(x.fee.split("(")[0].trim())}</td>
+          <td>${x.status ? `<span class="chip ${/check/i.test(x.status) ? "pay" : "good"}">${esc(x.status)}</span>` : `<span class="muted small">Not started</span>`}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+      ${typeof MY_RESULTS !== "undefined" ? `<h2 class="sl-h2">Already sent</h2>
+      <div class="sl-tablewrap"><table class="sl-table">
+        <thead><tr><th>Program</th><th>Intake</th><th>Sent</th><th>Status</th></tr></thead>
+        <tbody>${MY_RESULTS.map((r) => `<tr><td><b>${r.flag} ${esc(r.uni)}</b><div class="muted small">${esc(r.prog)}</div></td><td>${esc(r.intake)}</td><td>${esc(r.sent)}</td><td><span class="chip ${r.tone}">${esc(r.status)}</span></td></tr>`).join("")}</tbody>
+      </table></div>` : ""}
+      <h2 class="sl-h2">Details</h2>
       <div class="frow">${btn("", "All (" + all.length + ")")}${btn("usa", "🇺🇸 USA PhD")}${btn("italy", "🇮🇹 Italy master's")}${btn("germany", "🇩🇪 Germany master's")}</div>
       <div class="sl-list">${list.map(card).join("")}</div>
       <p class="muted small">Last checked ${esc(SHORTLIST_CHECKED)}. Dates marked "expected" or "about" follow last year's calendar; confirm on the official page before you pay. Only if you are accepted in the USA: SEVIS fee USD 350 + visa fee USD 185.</p>`;

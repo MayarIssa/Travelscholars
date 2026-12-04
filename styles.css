@@ -379,3 +379,11 @@ table.money select { max-width: 9.5rem; }
 .sl-grid dd { margin: 0; font-size: 14px; line-height: 1.45; }
 .sl-req summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
 .sl-req ul { margin: 8px 0 4px; padding-left: 20px; font-size: 14px; }
+.sl-h2{font-size:1.15rem;margin:22px 0 10px}
+.sl-tablewrap{overflow-x:auto;border:1px solid var(--line,#e5e7eb);border-radius:12px;margin-bottom:8px}
+.sl-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:680px}
+.sl-table th,.sl-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,#e5e7eb)}
+.sl-table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;opacity:.7}
+.sl-table tr:last-child td{border-bottom:0}
+.sl-table a{color:inherit}
+.sl-table .chip{white-space:nowrap}
